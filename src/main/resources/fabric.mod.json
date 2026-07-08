@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "hollowcompanions",
+	"version": "${version}",
+	"name": "Hollow Companions",
+	"description": "Have a Hollow friend join your adventure!",
+	"authors": [
+		"LunarEclpise",
+		"Splatty"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/hollowcompanions/icon.jpg",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.romcat.hollowcompanions.HollowCompanions"
+		],
+		"fabric-datagen": [
+			"net.romcat.hollowcompanions.HollowCompanionsDataGenerator"
+		],
+		"client": [
+			"net.romcat.hollowcompanions.HollowCompanionsClient"
+		]
+	},
+	"mixins": [
+		"hollowcompanions.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
