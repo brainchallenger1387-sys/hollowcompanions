@@ -4,6 +4,8 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.util.Identifier;
 
+import net.romcat.hollowcompanions.block.ModBlocks;
+import net.romcat.hollowcompanions.item.ModItems;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,7 +19,8 @@ public class HollowCompanions implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-
+		ModBlocks.registerModBlocks();
+		ModItems.registerModItems();
 	}
 
 	public static Identifier id(String path) {

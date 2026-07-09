@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "hollowcompanions",
-	"version": "${version}",
+	"version": "1.0.1",
 	"name": "Hollow Companions",
 	"description": "Have a Hollow friend join your adventure!",
 	"authors": [

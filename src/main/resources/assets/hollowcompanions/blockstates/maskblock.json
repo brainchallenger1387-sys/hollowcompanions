@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "state=shattered_1": {
+      "model": "hollowcompanions:block/mask_shattered_01"
+    },
+    "state=shattered_2": {
+      "model": "hollowcompanions:block/mask_shattered_02"
+    },
+    "state=shattered_3": {
+      "model": "hollowcompanions:block/mask_shattered_03"
+    },
+    "state=repaired": {
+      "model": "hollowcompanions:block/mask_repaired"
+    }
+  }
+}
