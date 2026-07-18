@@ -5,7 +5,7 @@
 	"texture_size": [32, 32],
 	"textures": {
 		"9": "hollowcompanions:block/mask_shattered_03",
-		"particle": "hollowcompanions:block/mask_shattered_02"
+		"particle": "hollowcompanions:block/mask_shattered_03"
 	},
 	"elements": [
 		{

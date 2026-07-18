@@ -1,16 +1,65 @@
 {
   "variants": {
-    "state=shattered_1": {
+    "state=shattered_1,facing=north": {
       "model": "hollowcompanions:block/mask_shattered_01"
     },
-    "state=shattered_2": {
+    "state=shattered_1,facing=east": {
+      "model": "hollowcompanions:block/mask_shattered_01",
+      "y": 90
+    },
+    "state=shattered_1,facing=south": {
+      "model": "hollowcompanions:block/mask_shattered_01",
+      "y": 180
+    },
+    "state=shattered_1,facing=west": {
+      "model": "hollowcompanions:block/mask_shattered_01",
+      "y": 270
+    },
+    "state=shattered_2,facing=north": {
       "model": "hollowcompanions:block/mask_shattered_02"
     },
-    "state=shattered_3": {
+    "state=shattered_2,facing=east": {
+      "model": "hollowcompanions:block/mask_shattered_02",
+      "y": 90
+    },
+    "state=shattered_2,facing=south": {
+      "model": "hollowcompanions:block/mask_shattered_02",
+      "y": 180
+    },
+    "state=shattered_2,facing=west": {
+      "model": "hollowcompanions:block/mask_shattered_02",
+      "y": 270
+    },
+    "state=shattered_3,facing=north": {
       "model": "hollowcompanions:block/mask_shattered_03"
     },
-    "state=repaired": {
+    "state=shattered_3,facing=east": {
+      "model": "hollowcompanions:block/mask_shattered_03",
+      "y": 90
+    },
+    "state=shattered_3,facing=south": {
+      "model": "hollowcompanions:block/mask_shattered_03",
+      "y": 180
+    },
+    "state=shattered_3,facing=west": {
+      "model": "hollowcompanions:block/mask_shattered_03",
+      "y": 270
+    },
+    "state=repaired,facing=north": {
       "model": "hollowcompanions:block/mask_repaired"
+    },
+    "state=repaired,facing=east": {
+      "model": "hollowcompanions:block/mask_repaired",
+      "y": 90
+    },
+    "state=repaired,facing=south": {
+      "model": "hollowcompanions:block/mask_repaired",
+      "y": 180
+    },
+    "state=repaired,facing=west": {
+      "model": "hollowcompanions:block/mask_repaired",
+      "y": 270
     }
+
   }
 }

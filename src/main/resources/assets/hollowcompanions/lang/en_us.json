@@ -2,5 +2,10 @@
   "block.hollowcompanions.maskblock": "Knight's Mask",
 
 
-  "item.hollowcompanions.voidbottle": "Bottle of Void"
+  "item.hollowcompanions.voidbottle": "Bottle of Void",
+  "item.hollowcompanions.shatteredmask": "Shattered Knight's Mask",
+  "item.hollowcompanions.tornmask": "Torn Knight's Mask",
+  "item.hollowcompanions.fracturedmask": "Fractured Knight's Mask",
+  "item.hollowcompanions.repairedmask": "Knight's Mask",
+  "itemGroup.hollowcompanions.moditemgroup1": "Hollow Companions"
 }

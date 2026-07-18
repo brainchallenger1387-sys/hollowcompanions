@@ -1,3 +1,21 @@
 {
-  "parent": "hollowcompanions:block/mask_repaired"
+  "parent": "hollowcompanions:item/mask_repaired",
+  "overrides": [
+    {
+      "predicate": { "hollowcompanions:mask_state": 0.0 },
+      "model": "hollowcompanions:item/mask_shattered_03"
+    },
+    {
+      "predicate": { "hollowcompanions:mask_state": 0.33 },
+      "model": "hollowcompanions:item/mask_shattered_02"
+    },
+    {
+      "predicate": { "hollowcompanions:mask_state": 0.66 },
+      "model": "hollowcompanions:item/mask_shattered_01"
+    },
+    {
+      "predicate": { "hollowcompanions:mask_state": 1 },
+      "model": "hollowcompanions:item/mask_repaired"
+    }
+  ]
 }
