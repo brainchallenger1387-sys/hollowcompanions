@@ -7,5 +7,15 @@
   "item.hollowcompanions.tornmask": "Torn Knight's Mask",
   "item.hollowcompanions.fracturedmask": "Fractured Knight's Mask",
   "item.hollowcompanions.repairedmask": "Knight's Mask",
-  "itemGroup.hollowcompanions.moditemgroup1": "Hollow Companions"
+  "item.hollowcompanions.knightspawnegg": "Knight Spawn Egg",
+  "item.hollowcompanions.wanderinghuskspawnegg": "Wandering Husk Spawn Egg",
+
+
+
+  "itemGroup.hollowcompanions.moditemgroup1": "Hollow Companions",
+
+
+
+  "entity.hollowcompanions.knight": "knight",
+  "entity.hollowcompanions.wanderinghusk" : "Wandering Husk"
 }

@@ -35,8 +35,11 @@ public class ModItemGroups {
                         mask4.set(ModDataComponents.MASK_STATE , ShatteredMaskBlock.MaskState.REPAIRED);
                         entries.add(mask4);entries.add(mask1);entries.add(mask2);entries.add(mask3);
                         entries.add(ModItems.voidBottle);
+                        entries.add(ModItems.knightSpawnEgg);
+                        entries.add(ModItems.wanderingHuskSpawnEgg);
                     })
                     .build());
+
 
     public static void registerModItemGroups(){
         HollowCompanions.LOGGER.info("Registering ItemGroups for" + HollowCompanions.MOD_ID);

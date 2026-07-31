@@ -2,6 +2,8 @@ package net.romcat.hollowcompanions;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.Baker;
@@ -12,6 +14,11 @@ import net.minecraft.util.Identifier;
 import net.romcat.hollowcompanions.block.ModBlocks;
 import net.romcat.hollowcompanions.block.custom.ShatteredMaskBlock;
 import net.romcat.hollowcompanions.component.ModDataComponents;
+import net.romcat.hollowcompanions.entity.ModEntities;
+import net.romcat.hollowcompanions.entity.client.TheKnightRenderer;
+import net.romcat.hollowcompanions.entity.client.WanderingHuskRenderer;
+import net.romcat.hollowcompanions.entity.custom.TheKnightEntity;
+import net.romcat.hollowcompanions.entity.custom.WanderingHuskEntity;
 
 import java.util.Objects;
 
@@ -31,5 +38,9 @@ public class HollowCompanionsClient implements ClientModInitializer {
                     };
                 }
         );
+        EntityRendererRegistry.register(ModEntities.KNIGHT , TheKnightRenderer::new);
+        FabricDefaultAttributeRegistry.register(ModEntities.KNIGHT , TheKnightEntity.createAttribute());
+        EntityRendererRegistry.register(ModEntities.WANDERING_HUSK , WanderingHuskRenderer::new);
+        FabricDefaultAttributeRegistry.register(ModEntities.WANDERING_HUSK , WanderingHuskEntity.createAttribute());
     }
 }

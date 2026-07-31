@@ -8,6 +8,7 @@ import net.minecraft.component.DataComponentTypes;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.passive.CowEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -34,6 +35,8 @@ import net.minecraft.util.math.intprovider.UniformIntProvider;
 import net.minecraft.world.World;
 import net.romcat.hollowcompanions.HollowCompanions;
 import net.romcat.hollowcompanions.component.ModDataComponents;
+import net.romcat.hollowcompanions.entity.ModEntities;
+import net.romcat.hollowcompanions.entity.custom.TheKnightEntity;
 import net.romcat.hollowcompanions.item.ModItems;
 import org.jetbrains.annotations.Nullable;
 
@@ -103,23 +106,6 @@ public class ShatteredMaskBlock extends Block {
         return null;
     }
 
-
-    //    @Override
-//    protected void onStacksDropped(BlockState state, ServerWorld world, BlockPos pos, ItemStack tool, boolean dropExperience) {
-//        super.onStacksDropped(state, world, pos, tool, dropExperience);
-//    }
-
-    //    @Override
-//    protected boolean isTransparent(BlockState state) {
-//        return true;
-//    }
-
-//    @Override
-//    protected boolean hasSidedTransparency(BlockState state) {
-//        return true;
-//    }
-
-
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
 //        return getDefaultState().with(STATE , MaskState.SHATTERED_3).with(FACING , ctx.getHorizontalPlayerFacing().getOpposite());?
@@ -144,16 +130,23 @@ public class ShatteredMaskBlock extends Block {
 
         if(itemStack.isOf(ModItems.voidBottle) && CurrentState == MaskState.REPAIRED){
             server.removeBlock(pos , false);
-            CowEntity cow = EntityType.COW.create(server);
-            if(cow != null){
-                cow.refreshPositionAndAngles(
+//            CowEntity cow = EntityType.COW.create(server);
+            TheKnightEntity knight = ModEntities.KNIGHT.spawn(
+                    server,
+                    pos,
+                    SpawnReason.TRIGGERED
+                    );
+            if(knight != null){
+                knight.refreshPositionAndAngles(
                         pos.getX() + 0.5,
                         pos.getY(),
                         pos.getZ() + 0.5,
                         0,
                         0
                 );
-                world.spawnEntity(cow);
+//                knight.setTamed(true , true);
+//                knight.setOwnerUuid(player.getUuid());
+                knight.setOwner(player);
                 if (!player.isCreative()) {
                     player.setStackInHand(player.getActiveHand(), new ItemStack(Items.GLASS_BOTTLE));
                 }

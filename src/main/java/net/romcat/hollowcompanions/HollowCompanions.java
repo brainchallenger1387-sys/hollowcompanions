@@ -14,6 +14,7 @@ import net.minecraft.util.Identifier;
 import net.romcat.hollowcompanions.block.ModBlocks;
 import net.romcat.hollowcompanions.block.custom.ShatteredMaskBlock;
 import net.romcat.hollowcompanions.component.ModDataComponents;
+import net.romcat.hollowcompanions.entity.ModEntities;
 import net.romcat.hollowcompanions.item.ModItemGroups;
 import net.romcat.hollowcompanions.item.ModItems;
 import org.slf4j.Logger;
@@ -33,6 +34,7 @@ public class HollowCompanions implements ModInitializer {
 		ModItems.registerModItems();
 		ModDataComponents.registerModDataComponents();
 		ModItemGroups.registerModItemGroups();
+		ModEntities.registerModEntities();
 	}
 
 	public static Identifier id(String path) {
