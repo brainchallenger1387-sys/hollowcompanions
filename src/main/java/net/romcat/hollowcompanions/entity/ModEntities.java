@@ -8,6 +8,7 @@ import net.minecraft.util.Identifier;
 import net.romcat.hollowcompanions.HollowCompanions;
 import net.romcat.hollowcompanions.entity.custom.TheKnightEntity;
 import net.romcat.hollowcompanions.entity.custom.WanderingHuskEntity;
+import net.romcat.hollowcompanions.entity.custom.NailAttackEntity;
 
 public class ModEntities{
 
@@ -23,6 +24,11 @@ public class ModEntities{
                     .dimensions(0.8f , 1.2f)
                     .build());
 
+    public static final EntityType<NailAttackEntity> NailAttack = Registry.register(Registries.ENTITY_TYPE ,
+            Identifier.of(HollowCompanions.MOD_ID , "nailattack"),
+            EntityType.Builder.<NailAttackEntity>create(NailAttackEntity::new, SpawnGroup.MISC)
+                    .dimensions(1f , 1f)
+                    .build());
 
     public static void registerModEntities(){
         HollowCompanions.LOGGER.info("registering Mod entities for" + HollowCompanions.MOD_ID);

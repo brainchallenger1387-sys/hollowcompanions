@@ -9,6 +9,7 @@
   "item.hollowcompanions.repairedmask": "Knight's Mask",
   "item.hollowcompanions.knightspawnegg": "Knight Spawn Egg",
   "item.hollowcompanions.wanderinghuskspawnegg": "Wandering Husk Spawn Egg",
+  "item.hollowcompanions.universaltamer": "Universal Tamer",
 
 
 
@@ -17,5 +18,9 @@
 
 
   "entity.hollowcompanions.knight": "knight",
-  "entity.hollowcompanions.wanderinghusk" : "Wandering Husk"
+  "entity.hollowcompanions.wanderinghusk" : "Wandering Husk",
+
+
+  "sound.hollowcompanions.knighthurt" : "Knight Hurts",
+  "sound.hollowcompanions.knightdoublehurt" : "Knight Severely Hurtst "
 }

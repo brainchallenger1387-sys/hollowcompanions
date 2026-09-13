@@ -17,6 +17,7 @@ import net.romcat.hollowcompanions.entity.ModEntities;
 import net.romcat.hollowcompanions.entity.custom.TheKnightEntity;
 import net.romcat.hollowcompanions.item.custom.CustomSpawnEggs;
 import net.romcat.hollowcompanions.item.custom.KnightSpawnEgg;
+import net.romcat.hollowcompanions.item.custom.UniversalTamer;
 
 public class ModItems {
 
@@ -27,6 +28,7 @@ public class ModItems {
     public static final CustomSpawnEggs wanderingHuskSpawnEgg = (CustomSpawnEggs) registerItem("wanderinghuskspawnegg" ,
             new CustomSpawnEggs(new Item.Settings() ,  ModEntities.WANDERING_HUSK));
 //    public static final CustomSpawnEggs KnightSpawnEgg
+    public static final UniversalTamer universaltamer = (UniversalTamer) registerItem("universaltamer" , new UniversalTamer(new Item.Settings()));
 
     public static Item registerItem(String name , Item item){
         return Registry.register(Registries.ITEM , Identifier.of(HollowCompanions.MOD_ID , name) , item);

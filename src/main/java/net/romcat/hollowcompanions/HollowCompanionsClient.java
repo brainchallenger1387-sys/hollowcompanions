@@ -17,6 +17,7 @@ import net.romcat.hollowcompanions.component.ModDataComponents;
 import net.romcat.hollowcompanions.entity.ModEntities;
 import net.romcat.hollowcompanions.entity.client.TheKnightRenderer;
 import net.romcat.hollowcompanions.entity.client.WanderingHuskRenderer;
+import net.romcat.hollowcompanions.entity.client.testflashrenderer;
 import net.romcat.hollowcompanions.entity.custom.TheKnightEntity;
 import net.romcat.hollowcompanions.entity.custom.WanderingHuskEntity;
 
@@ -42,5 +43,6 @@ public class HollowCompanionsClient implements ClientModInitializer {
         FabricDefaultAttributeRegistry.register(ModEntities.KNIGHT , TheKnightEntity.createAttribute());
         EntityRendererRegistry.register(ModEntities.WANDERING_HUSK , WanderingHuskRenderer::new);
         FabricDefaultAttributeRegistry.register(ModEntities.WANDERING_HUSK , WanderingHuskEntity.createAttribute());
+        EntityRendererRegistry.register(ModEntities.NailAttack , testflashrenderer::new);
     }
 }

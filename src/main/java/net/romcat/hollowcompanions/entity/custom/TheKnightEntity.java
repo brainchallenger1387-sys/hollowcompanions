@@ -2,36 +2,27 @@ package net.romcat.hollowcompanions.entity.custom;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
-import net.minecraft.entity.data.DataTracker;
-import net.minecraft.entity.data.TrackedData;
-import net.minecraft.entity.data.TrackedDataHandlerRegistry;
-import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.PathAwareEntity;
-import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.intprovider.UniformIntProvider;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import net.romcat.hollowcompanions.HollowCompanions;
 import net.romcat.hollowcompanions.entity.ModEntities;
+import net.romcat.hollowcompanions.sound.ModSounds;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
@@ -50,7 +41,7 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
 //    private int idleAnimationTimeout = 0;
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
-
+    private int LastDealtDamage = 0;
     //-------------------------------------------GETTERS-----------------------------------------------------------
     //-----------------------------------------SETTERS-------------------------------------------------------------
 
@@ -79,7 +70,8 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
                 .add(EntityAttributes.GENERIC_MAX_HEALTH , 5)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED , 0.3)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE , 5)
-                .add(EntityAttributes.GENERIC_FOLLOW_RANGE , 20);
+                .add(EntityAttributes.GENERIC_FOLLOW_RANGE , 20)
+                .add(EntityAttributes.)
     }
 
 //    @Override
@@ -237,12 +229,12 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
         if (source.isOf(DamageTypes.FALL)){
             return false;
         }
-        if(source.isOf(DamageTypes.PLAYER_ATTACK)){
-            PlayerEntity player = (PlayerEntity) source.getAttacker();
-            if(this.isOwner(player)){
-                return false;
-            }
-        }
+//        if(source.isOf(DamageTypes.PLAYER_ATTACK)){
+//            PlayerEntity player = (PlayerEntity) source.getAttacker();
+//            if(this.isOwner(player)){
+//                return false;
+//            }
+//        }
         boolean result = super.damage(source, amount);
         if(result) this.setInSittingPose(false);
         return result;
@@ -260,8 +252,17 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
     }
 
     @Override
+    public boolean tryAttack(Entity target) {
+        this.onAttacking(target);
+        return true;
+    }
+
+    @Override
     public void onAttacking(Entity target) {
         this.triggerAnim("attack" , "attack");
+        NailAttackEntity nail = new NailAttackEntity(ModEntities.NailAttack , (ServerWorld)this.getEntityWorld() , this);
+        nail.setPosition(this.getPos().add(this.getRotationVector().multiply(1.5)));
+        this.getEntityWorld().spawnEntity(nail);
         super.onAttacking(target);
     }
 
@@ -273,7 +274,9 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
         if(amount <= 0){
             return 0;
         }
-        return (amount >= 15 ? 2 : 1);
+        int result = (amount >= 15 ? 2 : 1);
+        this.LastDealtDamage = result;
+        return result;
     }
 
     @Override
@@ -293,6 +296,11 @@ public class TheKnightEntity extends TameableEntity implements GeoEntity {
     public boolean canHaveStatusEffect(StatusEffectInstance effect) {
 //        return super.canHaveStatusEffect(effect);
         return false;
+    }
+
+    @Override
+    protected @Nullable SoundEvent getHurtSound(DamageSource source) {
+        return (this.LastDealtDamage == 2 ? ModSounds.KnightHurtDoubleSound : ModSounds.KnightHurtSound);
     }
 
     @Override

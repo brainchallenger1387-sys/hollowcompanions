@@ -1,0 +1,14 @@
+{
+  "knighthurt": {
+    "subtitle": "sound.hollowcompanions.knighthurt",
+    "sounds": [
+      "hollowcompanions:knighthurt"
+    ]
+  },
+  "knighthurtdouble": {
+    "subtitle": "sound.hollowcompanions.knighthurtdouble",
+    "sounds": [
+      "hollowcompanions:knighthurtdouble"
+    ]
+  }
+}

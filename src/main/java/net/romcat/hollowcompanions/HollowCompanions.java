@@ -17,6 +17,7 @@ import net.romcat.hollowcompanions.component.ModDataComponents;
 import net.romcat.hollowcompanions.entity.ModEntities;
 import net.romcat.hollowcompanions.item.ModItemGroups;
 import net.romcat.hollowcompanions.item.ModItems;
+import net.romcat.hollowcompanions.sound.ModSounds;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +36,7 @@ public class HollowCompanions implements ModInitializer {
 		ModDataComponents.registerModDataComponents();
 		ModItemGroups.registerModItemGroups();
 		ModEntities.registerModEntities();
+		ModSounds.registerModSounds();
 	}
 
 	public static Identifier id(String path) {

@@ -55,7 +55,7 @@ public class WanderingHuskEntity extends HostileEntity implements GeoEntity {
 //----------------------------------------GOALS AND ATTRIBUTES---------------------------------------------
     @Override
     protected void initGoals() {
-        this.goalSelector.add(5 , new ConditionalWanderAroundGoal(this , 0.5f , 20));
+        this.goalSelector.add(5 , new ConditionalWanderAroundGoal(this , 0.75f , 20));
         this.goalSelector.add(0 , new ConditionalMeleeAttackGoal(this , 1 , false));
         this.targetSelector.add(0 , new ActiveTargetGoal<>(this , TheKnightEntity.class , true , true));
         this.targetSelector.add(0 , new ActiveTargetGoal<>(this , PlayerEntity.class , true , true));
@@ -109,6 +109,7 @@ public class WanderingHuskEntity extends HostileEntity implements GeoEntity {
 
         @Override
         public boolean shouldContinue() {
+//            HollowCompanions.LOGGER.info("We are moving ...");
             return super.shouldContinue() && !this.wanderingHusk.hasTarget();
         }
     }
@@ -122,13 +123,13 @@ public class WanderingHuskEntity extends HostileEntity implements GeoEntity {
 //                this.limbAnimator.getPos(),
 //                this.limbAnimator.getSpeed()
 //        );
-        HollowCompanions.LOGGER.info("Here is what ya wanted pal" + this.getVelocity().horizontalLengthSquared());
+//        HollowCompanions.LOGGER.info("Here is what ya wanted pal" + this.getMovementSpeed());
         if(this.hasTarget()  && (events.isMoving()) && dataTracker.get(ChargeInfo) > 0){
 //            HollowCompanions.LOGGER.info("Here are what you wanted :{}"  , dataTracker.get(ChargeInfo) );
 
             return events.setAndContinue(RawAnimation.begin().thenLoop("chasing"));
         }
-        if((events.isMoving() || this.getVelocity().horizontalLengthSquared() > 1e-4)  && dataTracker.get(ChargeInfo) >= 0){
+        if((events.isMoving() || this.limbAnimator.getSpeed() > 2e-5)  && dataTracker.get(ChargeInfo) >= 0 && !this.hasTarget()){
 //            HollowCompanions.LOGGER.info("No way it fucking doesnt register");
             return events.setAndContinue(RawAnimation.begin().thenLoop("walking"));
         }
@@ -202,7 +203,8 @@ public class WanderingHuskEntity extends HostileEntity implements GeoEntity {
                     dataTracker.set(ChargeInfo, -5);
                 }
             }
-            if (dataTracker.get(ChargeInfo) == 0) {
+            if (dataTracker.get(ChargeInfo) == 0 && this.hasTarget()) {
+//                HollowCompanions.LOGGER.info("so um hello?");
                 this.stopMovement();
                 dataTracker.set(ChargeInfo, 40);
             }
